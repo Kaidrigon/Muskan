@@ -53,9 +53,7 @@ export default async function ProductPage({
   const nextProduct =
     products[(productIndex + 1) % products.length];
 
-  const contactHref = `tel:+91996565946?subject=${encodeURIComponent(
-    `Enquiry about ${product.name}`
-  )}`;
+  
 
   return (
     <main className={styles.productPage}>
@@ -164,7 +162,7 @@ export default async function ProductPage({
           </p>
         </div>
 
-        <a href={contactHref} className={styles.contactButton}>
+        <a href="tel:+91996565946" className={styles.contactButton}>
           ENQUIRE ABOUT THIS OBJECT
           <span>↗</span>
         </a>
