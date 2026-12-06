@@ -162,7 +162,7 @@ export default async function ProductPage({
           </p>
         </div>
 
-        <a href="tel:+91996565946" className={styles.contactButton}>
+        <a href="tel:+919996565946" className={styles.contactButton}>
           ENQUIRE ABOUT THIS OBJECT
           <span>↗</span>
         </a>
