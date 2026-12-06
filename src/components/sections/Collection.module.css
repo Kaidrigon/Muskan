@@ -1,0 +1,618 @@
+
+.collection {
+  position: relative;
+  overflow: hidden;
+  padding: 34px var(--gutter, 32px) 55px;
+  background: #e9e3d9;
+  color: #211b20;
+  isolation: isolate;
+}
+
+.topLine,
+.bottomLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  font-weight: 600;
+}
+
+.topLine {
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(33, 27, 32, 0.25);
+}
+
+.topLine span:nth-child(2) {
+  color: #827872;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 105px 3% 95px;
+  gap: 30px;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: #8c8179;
+}
+
+.heading h2 {
+  margin-top: 25px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(76px, 10.5vw, 155px);
+  line-height: 0.78;
+  font-weight: 400;
+  letter-spacing: -0.085em;
+}
+
+.heading h2 em {
+  color: #a39791;
+  font-weight: 400;
+  padding-left: 0.55em;
+}
+
+.headingNote {
+  width: 220px;
+  padding-bottom: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.noteMark {
+  font-size: 32px;
+  margin-bottom: 18px;
+  color: #a39791;
+}
+
+.headingNote p {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.noteIndex {
+  margin-top: 25px;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #8c8179;
+}
+
+.collectionGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 430px 190px 500px;
+  gap: 24px;
+  position: relative;
+}
+
+.card {
+  min-width: 0;
+  position: relative;
+}
+
+.cardFeature {
+  grid-column: 1 / 8;
+  grid-row: 1 / 3;
+}
+
+.cardSecondary {
+  grid-column: 9 / 13;
+  grid-row: 1 / 2;
+  margin-top: 45px;
+}
+
+.cardThird {
+  grid-column: 4 / 12;
+  grid-row: 3 / 4;
+  margin-top: 15px;
+}
+
+.cardLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.artwork {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  background: #d7d0c6;
+}
+
+.artworkOne {
+  background:
+    radial-gradient(ellipse at 48% 48%, #f5eee4 0%, transparent 48%),
+    #d7d0c6;
+}
+
+.artworkTwo {
+  background:
+    radial-gradient(ellipse at 55% 40%, #f0e9df 0%, transparent 50%),
+    #c8c0b8;
+}
+
+.artworkThree {
+  background:
+    radial-gradient(ellipse at 50% 50%, #eee6dc 0%, transparent 55%),
+    #d1c9bf;
+}
+
+.artworkPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+
+.productImage {
+  object-fit: contain;
+  object-position: center;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cardLink:hover .productImage {
+  transform: scale(1.045);
+}
+
+/* Orbital lines */
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 74%;
+  height: 44%;
+  border: 1px solid rgba(94, 85, 82, 0.35);
+  border-radius: 50%;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.orbitOne {
+  transform: translate(-50%, -50%) rotate(-24deg);
+  animation: orbitOne 28s linear infinite;
+}
+
+.orbitTwo {
+  width: 90%;
+  height: 58%;
+  border-color: rgba(255, 255, 255, 0.65);
+  transform: translate(-50%, -50%) rotate(54deg);
+  animation: orbitTwo 34s linear infinite;
+}
+
+.orbitSphere {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 8%;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffffff 0%,
+    #d7d5d2 30%,
+    #898987 72%,
+    #f5f2ec 100%
+  );
+  box-shadow: 0 3px 12px rgba(30, 25, 28, 0.18);
+}
+
+/* Temporary sculptural product artwork */
+
+.object {
+  position: relative;
+  z-index: 2;
+  width: 34%;
+  max-width: 260px;
+  aspect-ratio: 1.05 / 1;
+  filter: drop-shadow(0 28px 20px rgba(42, 34, 34, 0.15));
+  transform: rotate(-7deg);
+}
+
+.objectBody {
+  position: absolute;
+  inset: 25% 0 0;
+  overflow: hidden;
+  border-radius: 25% 25% 20% 20%;
+  background: linear-gradient(
+    135deg,
+    #d9c8b9 0%,
+    #b7a294 42%,
+    #e8d8c8 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.objectHandle {
+  position: absolute;
+  z-index: 1;
+  width: 48%;
+  height: 48%;
+  left: 26%;
+  top: 0;
+  border: 12px solid #aa9788;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+
+.objectSeam {
+  position: absolute;
+  top: 18%;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+  background: rgba(80, 65, 58, 0.3);
+}
+
+.objectHardware {
+  position: absolute;
+  top: 12%;
+  left: 48%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff4d7, #a68d61 60%, #f7e8c2);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.artworkTwo .object {
+  width: 44%;
+  transform: rotate(9deg) scale(0.9);
+}
+
+.artworkTwo .objectBody {
+  border-radius: 38% 38% 18% 18%;
+  background: linear-gradient(130deg, #e5ddd3, #aaa19a 55%, #ded5cb);
+}
+
+.artworkTwo .objectHandle {
+  border-color: #9c928a;
+  border-width: 9px;
+}
+
+.artworkThree .object {
+  width: 30%;
+  transform: rotate(-12deg) scale(1.18);
+}
+
+.artworkThree .objectBody {
+  border-radius: 15% 30% 22% 28%;
+  background: linear-gradient(135deg, #c9b8a8, #96867b 55%, #e0d1c1);
+}
+
+.objectShadow {
+  position: absolute;
+  z-index: 1;
+  width: 30%;
+  height: 4%;
+  left: 35%;
+  top: 68%;
+  border-radius: 50%;
+  background: rgba(46, 37, 37, 0.22);
+  filter: blur(15px);
+}
+
+.artworkLabel,
+.artworkSideNote {
+  position: absolute;
+  z-index: 3;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: rgba(33, 27, 32, 0.65);
+}
+
+.artworkLabel {
+  left: 24px;
+  bottom: 23px;
+}
+
+.artworkSideNote {
+  right: 22px;
+  top: 50%;
+  writing-mode: vertical-rl;
+}
+
+.artworkCross {
+  position: absolute;
+  top: 22%;
+  right: 18%;
+  font-size: 24px;
+  font-weight: 200;
+  color: rgba(33, 27, 32, 0.5);
+}
+
+.artworkNumber {
+  position: absolute;
+  z-index: 4;
+  left: 20px;
+  top: 18px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #554c49;
+}
+
+.viewMark {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(33, 27, 32, 0.35);
+  border-radius: 50%;
+  font-size: 15px;
+  transition: background 250ms ease, color 250ms ease;
+}
+
+.cardLink:hover .viewMark {
+  color: #e9e3d9;
+  background: #211b20;
+}
+
+/* Product captions */
+
+.productInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 19px 2px 0;
+  border-top: 1px solid rgba(33, 27, 32, 0.35);
+  margin-top: 12px;
+}
+
+.productCategory {
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8c8179;
+}
+
+.productInfo h3 {
+  margin-top: 7px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(25px, 3vw, 39px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.productInfo p {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #817770;
+  line-height: 1.6;
+}
+
+.productArrow {
+  font-size: 21px;
+  transition: transform 250ms ease;
+}
+
+.cardLink:hover .productArrow {
+  transform: translate(4px, -4px);
+}
+
+.bottomLine {
+  margin-top: 90px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(33, 27, 32, 0.25);
+  color: #8c8179;
+}
+
+@keyframes orbitOne {
+  from {
+    transform: translate(-50%, -50%) rotate(-24deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(336deg);
+  }
+}
+
+@keyframes orbitTwo {
+  from {
+    transform: translate(-50%, -50%) rotate(54deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-306deg);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .heading {
+    padding: 85px 1% 75px;
+  }
+
+  .collectionGrid {
+    grid-template-rows: 380px 160px 420px;
+    gap: 18px;
+  }
+
+  .cardFeature {
+    grid-column: 1 / 8;
+  }
+
+  .cardSecondary {
+    grid-column: 9 / 13;
+  }
+
+  .cardThird {
+    grid-column: 3 / 12;
+  }
+
+  .object {
+    width: 43%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .collection {
+    padding: 25px 20px 38px;
+  }
+
+  .topLine {
+    font-size: 8px;
+  }
+
+  .topLine span:nth-child(2) {
+    display: none;
+  }
+
+  .heading {
+    padding: 80px 0 55px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .heading h2 {
+    font-size: clamp(75px, 17vw, 112px);
+  }
+
+  .headingNote {
+    width: 100%;
+    padding-left: 35%;
+  }
+
+  .noteMark {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+
+  .headingNote p {
+    font-size: 17px;
+  }
+
+  .noteIndex {
+    margin-top: 15px;
+  }
+
+  .collectionGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 58px;
+  }
+
+  .cardFeature,
+  .cardSecondary,
+  .cardThird {
+    width: 100%;
+    margin: 0;
+  }
+
+  .cardSecondary {
+    width: 82%;
+    align-self: flex-end;
+  }
+
+  .cardThird {
+    width: 92%;
+    align-self: flex-start;
+  }
+
+  .artwork {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 0.95 / 1;
+  }
+
+  .cardFeature .artwork {
+    aspect-ratio: 0.86 / 1;
+  }
+
+  .cardSecondary .artwork {
+    aspect-ratio: 0.9 / 1;
+  }
+
+  .cardThird .artwork {
+    aspect-ratio: 1.1 / 1;
+  }
+
+  .object {
+    width: 42%;
+  }
+
+  .artworkLabel {
+    left: 14px;
+    bottom: 15px;
+    font-size: 7px;
+  }
+
+  .artworkSideNote {
+    right: 12px;
+    font-size: 7px;
+  }
+
+  .artworkNumber {
+    left: 14px;
+    top: 14px;
+  }
+
+  .viewMark {
+    right: 12px;
+    top: 12px;
+    width: 29px;
+    height: 29px;
+  }
+
+  .productInfo {
+    padding-top: 14px;
+  }
+
+  .productInfo h3 {
+    font-size: 29px;
+  }
+
+  .bottomLine {
+    margin-top: 70px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topLine span:last-child {
+    font-size: 7px;
+  }
+
+  .heading h2 {
+    font-size: 72px;
+  }
+
+  .productInfo h3 {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitOne,
+  .orbitTwo {
+    animation: none;
+  }
+
+  .productImage,
+  .viewMark,
+  .productArrow {
+    transition: none;
+  }
+}

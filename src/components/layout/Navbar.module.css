@@ -1,0 +1,297 @@
+
+/* =========================================
+   MUSKAN — NAVIGATION
+========================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: #e9e3d9;
+  color: #211b20;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.navbar.scrolled {
+  background: rgb(233 227 217 / 94%);
+  border-bottom-color: rgb(33 27 32 / 12%);
+  box-shadow: 0 8px 30px rgb(33 27 32 / 3%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.navInner {
+  width: 100%;
+  min-height: 82px;
+  padding: 0 var(--gutter, 32px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+/* =========================================
+   BRAND WORDMARK
+========================================= */
+
+.brand {
+  width: fit-content;
+  color: #211b20;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.085em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #bd827f;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3.4vw, 52px);
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 0;
+  color: #514a48;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: color 250ms ease;
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #bd827f;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.navLink:hover {
+  color: #211b20;
+}
+
+.navLink:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.navNumber {
+  color: #a39791;
+  font-size: 8px;
+}
+
+.arrow {
+  font-size: 13px;
+}
+
+/* =========================================
+   RIGHT-SIDE DESCRIPTOR
+========================================= */
+
+.navAside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  color: #8c817b;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.menuToggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 11px 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.menuToggle span {
+  display: block;
+  width: 23px;
+  height: 1px;
+  background: #211b20;
+  transition:
+    transform 300ms ease,
+    width 300ms ease;
+}
+
+.menuToggle span:nth-child(2) {
+  width: 16px;
+  margin-left: 7px;
+}
+
+.menuToggle:hover span:nth-child(2) {
+  width: 23px;
+}
+
+.menuToggle .lineOpenOne {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menuToggle .lineOpenTwo {
+  width: 23px;
+  margin-left: 0;
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* =========================================
+   MOBILE MENU OVERLAY
+========================================= */
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  background: #e9e3d9;
+  color: #211b20;
+  transition:
+    opacity 350ms ease,
+    visibility 350ms ease;
+}
+
+.mobileMenuOpen {
+  visibility: visible;
+  opacity: 1;
+}
+
+.mobileMenuInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+  padding: 110px var(--gutter, 24px) 35px;
+}
+
+.mobileEyebrow {
+  margin-bottom: 34px;
+  color: #938680;
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.mobileMenu nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileNavLink {
+  display: grid;
+  grid-template-columns: 35px 1fr 30px;
+  align-items: center;
+  gap: 12px;
+  padding: 19px 0;
+  border-bottom: 1px solid rgb(33 27 32 / 15%);
+  color: #211b20;
+  font-size: clamp(35px, 9vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.mobileNavLink:hover {
+  color: #bd827f;
+}
+
+.mobileNavNumber {
+  color: #a39791;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.mobileArrow {
+  justify-self: end;
+  font-size: 20px;
+}
+
+.mobileMenuFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: auto;
+  padding-top: 40px;
+  color: #938680;
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .navInner {
+    min-height: 72px;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .desktopNav,
+  .navAside {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navLink,
+  .navLink::after,
+  .menuToggle span,
+  .mobileMenu,
+  .mobileNavLink {
+    transition: none;
+  }
+}

@@ -1,0 +1,351 @@
+
+.philosophy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px var(--gutter, 32px) 35px;
+  background: #211b20;
+  color: #e9e3d9;
+}
+
+.topLine {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(233, 227, 217, 0.25);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: #a39791;
+}
+
+.composition {
+  position: relative;
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+  padding: 80px 5% 60px;
+}
+
+.headingBlock {
+  position: relative;
+  z-index: 3;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 35px;
+  color: #a39791;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.headingBlock h2 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(75px, 10.5vw, 150px);
+  font-weight: 400;
+  line-height: 0.83;
+  letter-spacing: -0.085em;
+}
+
+.headingBlock h2 em {
+  color: #bd827f;
+  font-weight: 400;
+  padding-left: 0.55em;
+}
+
+.headingIndex {
+  display: block;
+  margin-top: 40px;
+  color: #a39791;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+/* Orbital sculpture */
+
+.orbitArtwork {
+  position: absolute;
+  width: min(57vw, 700px);
+  aspect-ratio: 1;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+}
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(233, 227, 217, 0.34);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbitOne {
+  width: 90%;
+  height: 37%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  animation: philosophyOrbitOne 27s linear infinite;
+}
+
+.orbitTwo {
+  width: 76%;
+  height: 52%;
+  border-color: rgba(189, 130, 127, 0.65);
+  transform: translate(-50%, -50%) rotate(53deg);
+  animation: philosophyOrbitTwo 34s linear infinite;
+}
+
+.orbitThree {
+  width: 105%;
+  height: 65%;
+  border-color: rgba(233, 227, 217, 0.15);
+  transform: rotate(-48deg);
+}
+
+.orbitDot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff 0%,
+    #c8c5c1 38%,
+    #777477 100%
+  );
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+.chromeSphere {
+  position: relative;
+  z-index: 2;
+  width: 37%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 29% 20%,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(226, 225, 222, 0.95) 8%,
+      transparent 26%
+    ),
+    radial-gradient(
+      ellipse at 70% 78%,
+      #555158 0%,
+      #aaa7a7 20%,
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #f7f5ef 0%,
+      #a9a7a8 20%,
+      #37343b 43%,
+      #d8d5d0 62%,
+      #77737a 80%,
+      #eeece7 100%
+    );
+  box-shadow:
+    inset -18px -20px 35px rgba(0, 0, 0, 0.4),
+    inset 10px 12px 25px rgba(255, 255, 255, 0.65),
+    0 30px 90px rgba(0, 0, 0, 0.35);
+  animation: sphereFloat 8s ease-in-out infinite;
+}
+
+.chromeSphere span {
+  position: absolute;
+  width: 35%;
+  height: 13%;
+  left: 20%;
+  top: 27%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(12px);
+  transform: rotate(-35deg);
+}
+
+.artworkAnnotation,
+.artworkCoordinates {
+  position: absolute;
+  z-index: 3;
+  color: rgba(233, 227, 217, 0.65);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+.artworkAnnotation {
+  top: 16%;
+  right: 8%;
+}
+
+.artworkCoordinates {
+  bottom: 17%;
+  left: 4%;
+  line-height: 1.8;
+}
+
+/* Closing statement */
+
+.bottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  align-items: end;
+  gap: 35px;
+  padding: 25px 5% 0;
+  border-top: 1px solid rgba(233, 227, 217, 0.25);
+}
+
+.bottomLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #a39791;
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+.bottom p {
+  max-width: 470px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(17px, 1.8vw, 23px);
+  line-height: 1.5;
+  color: #e9e3d9;
+}
+
+.signature {
+  color: #bd827f;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+@keyframes philosophyOrbitOne {
+  from {
+    transform: translate(-50%, -50%) rotate(-32deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(328deg);
+  }
+}
+
+@keyframes philosophyOrbitTwo {
+  from {
+    transform: translate(-50%, -50%) rotate(53deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-307deg);
+  }
+}
+
+@keyframes sphereFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-17px) rotate(5deg);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .composition {
+    min-height: 610px;
+    padding-left: 2%;
+  }
+
+  .orbitArtwork {
+    width: 65vw;
+    right: -12%;
+    opacity: 0.8;
+  }
+
+  .headingBlock h2 {
+    font-size: clamp(75px, 11vw, 115px);
+  }
+
+  .bottom {
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .signature {
+    display: none;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .philosophy {
+    padding: 23px 20px 28px;
+  }
+
+  .topLine {
+    font-size: 7px;
+  }
+
+  .composition {
+    min-height: 650px;
+    align-items: flex-start;
+    padding: 75px 0 0;
+  }
+
+  .headingBlock {
+    z-index: 3;
+  }
+
+  .eyebrow {
+    margin-bottom: 27px;
+  }
+
+  .headingBlock h2 {
+    font-size: clamp(67px, 14vw, 91px);
+  }
+
+  .orbitArtwork {
+    width: 105vw;
+    max-width: 520px;
+    top: auto;
+    bottom: -3%;
+    right: -24%;
+    transform: none;
+    opacity: 0.9;
+  }
+
+  .chromeSphere {
+    width: 32%;
+  }
+
+  .artworkAnnotation {
+    top: 12%;
+    right: 13%;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 23px 0 0;
+  }
+
+  .bottom p {
+    max-width: 370px;
+    font-size: 19px;
+  }
+
+  .signature {
+    display: block;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitOne,
+  .orbitTwo,
+  .chromeSphere {
+    animation: none;
+  }
+}

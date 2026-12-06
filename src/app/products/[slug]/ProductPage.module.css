@@ -1,0 +1,332 @@
+
+.productPage {
+  overflow: hidden;
+  background: #e9e3d9;
+  color: #211b20;
+}
+
+/* Product story */
+
+.story {
+  position: relative;
+  padding: 110px var(--gutter, 32px) 120px;
+}
+
+.storyTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(33, 27, 32, 0.25);
+  color: #8c8179;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: 70px;
+  padding: 95px 5% 30px;
+}
+
+.storyHeading span {
+  color: #8c8179;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.storyHeading h2 {
+  margin-top: 25px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(65px, 8.5vw, 120px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+}
+
+.storyHeading h2 em {
+  color: #bd827f;
+  font-weight: 400;
+}
+
+.storyCopy {
+  max-width: 390px;
+  padding-bottom: 8px;
+}
+
+.storyCopy p {
+  color: #716863;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.storyCopy p + p {
+  margin-top: 20px;
+}
+
+/* Brand statement */
+
+.brandStatement {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 55px;
+  padding: 85px 10%;
+  background: #211b20;
+  color: #e9e3d9;
+}
+
+.statementIndex {
+  align-self: start;
+  color: #a39791;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.statementContent h2 {
+  max-width: 800px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(52px, 7vw, 95px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+}
+
+.statementContent h2 em {
+  color: #bd827f;
+  font-weight: 400;
+}
+
+.statementContent p {
+  max-width: 470px;
+  margin-top: 28px;
+  color: #bdb3aa;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Three brand principles */
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 75px var(--gutter, 32px);
+  border-bottom: 1px solid rgba(33, 27, 32, 0.22);
+}
+
+.value {
+  padding-top: 16px;
+  border-top: 1px solid rgba(33, 27, 32, 0.35);
+}
+
+.value span {
+  color: #a39791;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.value h3 {
+  margin-top: 17px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(23px, 2.5vw, 34px);
+  font-weight: 400;
+}
+
+.value p {
+  max-width: 270px;
+  margin-top: 10px;
+  color: #827872;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Contact */
+
+.contact {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 105px 10% 115px;
+}
+
+.contactCopy {
+  max-width: 670px;
+}
+
+.contactEyebrow {
+  color: #8c8179;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.contact h2 {
+  margin-top: 25px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(65px, 9vw, 120px);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+}
+
+.contact h2 em {
+  color: #bd827f;
+  font-weight: 400;
+}
+
+.contactCopy p {
+  max-width: 360px;
+  margin-top: 28px;
+  color: #827872;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.contactButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  min-width: 205px;
+  padding: 17px 0;
+  border-bottom: 1px solid #211b20;
+  color: #211b20;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  transition: gap 250ms ease;
+}
+
+.contactButton:hover {
+  gap: 44px;
+}
+
+.contactButton span:last-child {
+  font-size: 17px;
+}
+
+/* Product navigation */
+
+.bottomNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px var(--gutter, 32px);
+  border-top: 1px solid rgba(33, 27, 32, 0.25);
+}
+
+.bottomNav a {
+  color: #716863;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.bottomNav a:hover {
+  color: #bd827f;
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+  .storyGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 75px 2% 20px;
+  }
+
+  .storyCopy {
+    max-width: 500px;
+    margin-left: auto;
+  }
+
+  .brandStatement {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 75px 8%;
+  }
+
+  .contact {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .story {
+    padding: 70px 20px 85px;
+  }
+
+  .storyTop {
+    font-size: 7px;
+  }
+
+  .storyGrid {
+    padding: 65px 0 10px;
+    gap: 35px;
+  }
+
+  .storyHeading h2 {
+    font-size: clamp(62px, 14vw, 88px);
+  }
+
+  .storyCopy p {
+    font-size: 12px;
+  }
+
+  .brandStatement {
+    padding: 65px 25px;
+    gap: 30px;
+  }
+
+  .statementContent h2 {
+    font-size: clamp(50px, 11vw, 72px);
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 55px 25px;
+  }
+
+  .value h3 {
+    font-size: 29px;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 75px 25px 85px;
+    gap: 35px;
+  }
+
+  .contact h2 {
+    font-size: clamp(65px, 14vw, 90px);
+  }
+
+  .bottomNav {
+    padding: 20px;
+    font-size: 8px;
+  }
+
+  .bottomNav a {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactButton,
+  .bottomNav a {
+    transition: none;
+  }
+}

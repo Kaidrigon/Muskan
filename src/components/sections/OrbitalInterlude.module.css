@@ -1,0 +1,338 @@
+.interlude {
+  position: relative;
+  min-height: 430px;
+  padding: 35px var(--gutter);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 52%, rgb(255 255 255 / 38%), transparent 55%),
+    #e1d9cf;
+  color: var(--ink);
+  isolation: isolate;
+}
+
+.label,
+.caption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.coordinates,
+.caption {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.caption {
+  align-items: end;
+}
+
+/* ---------- Stage (real 3D space) ---------- */
+
+.orbitStage {
+  position: relative;
+  width: min(390px, 70vw);
+  aspect-ratio: 1;
+  margin: -5px auto -5px;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--tilt)) rotateX(var(--pitch));
+  pointer-events: none;
+}
+
+.orbitSpin {
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  animation: orbitSpin var(--dur) linear infinite;
+  animation-direction: var(--dir, normal);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- Ring line styles ---------- */
+
+.lineStrong,
+.lineSoft,
+.lineDashed,
+.tickMinor,
+.tickMajor {
+  fill: none;
+  stroke: rgb(33 27 32);
+}
+
+.lineStrong {
+  stroke-width: 1;
+  stroke-opacity: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.lineSoft {
+  stroke-width: 1;
+  stroke-opacity: 0.22;
+  vector-effect: non-scaling-stroke;
+}
+
+.lineDashed {
+  stroke-width: 1;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* measuring-tape ticks: pathLength is 360, so 1 unit = 1 degree */
+.tickMinor {
+  stroke-width: 6;
+  stroke-opacity: 0.28;
+  stroke-dasharray: 0.12 2.88;
+}
+
+.tickMajor {
+  stroke-width: 11;
+  stroke-opacity: 0.5;
+  stroke-dasharray: 0.2 29.8;
+}
+
+.ringText,
+.ringTextSmall {
+  fill: rgb(33 27 32 / 72%);
+  font-family: inherit;
+  font-size: 9.5px;
+  text-transform: uppercase;
+}
+
+.ringTextSmall {
+  font-size: 8px;
+  fill: rgb(33 27 32 / 55%);
+}
+
+/* ---------- Satellites (counter-rotated so they always face you) ---------- */
+
+.satellite {
+  position: absolute;
+  left: 50%;
+  top: var(--top, 0.5%);
+  animation: faceFront var(--dur) linear infinite;
+  animation-direction: var(--dir, normal);
+}
+
+.pearl {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    #fff 0%,
+    #f0d3cf 20%,
+    var(--clay) 55%,
+    #8a5855 100%
+  );
+  box-shadow:
+    0 0 22px rgb(189 130 127 / 55%),
+    0 6px 10px rgb(33 27 32 / 22%);
+}
+
+.button {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 39% 39%, #e1d9cf 0 1.6px, transparent 2px),
+    radial-gradient(circle at 61% 39%, #e1d9cf 0 1.6px, transparent 2px),
+    radial-gradient(circle at 39% 61%, #e1d9cf 0 1.6px, transparent 2px),
+    radial-gradient(circle at 61% 61%, #e1d9cf 0 1.6px, transparent 2px),
+    radial-gradient(circle at 35% 30%, #5a4f56 0%, #211b20 70%);
+  box-shadow:
+    inset 0 0 0 3px #211b20,
+    inset 0 0 0 4px rgb(255 255 255 / 18%),
+    0 6px 10px rgb(33 27 32 / 25%);
+}
+
+.tag {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 18px;
+  margin: -9px 0 0 -23px;
+  padding-left: 9px;
+  border-radius: 2px 6px 6px 2px;
+  background: #f4efe8;
+  border: 1px solid rgb(33 27 32 / 45%);
+  box-shadow: 0 5px 9px rgb(33 27 32 / 18%);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.tag::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #e1d9cf;
+  border: 1px solid rgb(33 27 32 / 45%);
+}
+
+/* ---------- Sculpture ---------- */
+
+.sculpture {
+  position: relative;
+  width: 105px;
+  height: 145px;
+  border-radius: 48% 48% 42% 42%;
+  transform: rotate(24deg);
+  background:
+    linear-gradient(
+      115deg,
+      #eee9e2 0%,
+      #b7aaa0 22%,
+      #e6ddd3 45%,
+      #91847f 70%,
+      #d8cfc5 100%
+    );
+  box-shadow:
+    inset -12px -8px 18px rgb(33 27 32 / 18%),
+    inset 10px 8px 16px rgb(255 255 255 / 65%),
+    20px 30px 35px rgb(33 27 32 / 14%);
+  animation: sculptureFloat 7s ease-in-out infinite;
+}
+
+/* a slow band of light sweeping across the surface */
+.sculpture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(255 255 255 / 55%) 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  animation: sheen 7s ease-in-out infinite;
+}
+
+.sculptureHighlight {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  width: 22px;
+  height: 75px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 40%);
+  filter: blur(9px);
+  transform: rotate(20deg);
+}
+
+.stageNumber {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 52px;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(100px, 17vw, 190px);
+  line-height: 0.8;
+  color: rgb(33 27 32 / 8%);
+  pointer-events: none;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes orbitSpin {
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+/* cancels the ring spin + the tilt so each object stays upright and facing you */
+@keyframes faceFront {
+  from {
+    transform: rotateZ(0deg) rotateX(calc(var(--pitch) * -1))
+      rotateZ(calc(var(--tilt) * -1));
+  }
+  to {
+    transform: rotateZ(-360deg) rotateX(calc(var(--pitch) * -1))
+      rotateZ(calc(var(--tilt) * -1));
+  }
+}
+
+@keyframes sculptureFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(24deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(29deg);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    background-position: 150% 0;
+  }
+  60%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  .interlude {
+    min-height: 360px;
+  }
+
+  .orbitStage {
+    width: min(300px, 75vw);
+    margin-block: 5px;
+  }
+
+  .sculpture {
+    width: 80px;
+    height: 115px;
+  }
+
+  .caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sculpture,
+  .sculpture::after,
+  .orbitSpin,
+  .satellite {
+    animation: none;
+  }
+}

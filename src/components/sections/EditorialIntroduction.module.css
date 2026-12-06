@@ -1,0 +1,109 @@
+
+.intro {
+  position: relative;
+  min-height: 390px;
+  padding: 35px var(--gutter) 40px;
+  overflow: hidden;
+  background: #d9d0c5;
+  color: var(--ink);
+  isolation: isolate;
+}
+
+.topline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.toplineRight {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.wordmark {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  margin: 40px 0 0 -0.075em;
+  font-family: var(--font-display);
+  font-size: clamp(100px, 21vw, 300px);
+  line-height: 0.75;
+  letter-spacing: -0.105em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.wordmark span {
+  color: var(--clay);
+}
+
+.bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.index {
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.bottom p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 25px);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.verticalNote {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 700px) {
+  .intro {
+    min-height: 300px;
+    padding-block: 25px 30px;
+  }
+
+  .toplineRight {
+    max-width: 120px;
+    text-align: right;
+    font-size: 12px;
+  }
+
+  .wordmark {
+    margin-top: 65px;
+    font-size: 21vw;
+  }
+
+  .bottom {
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+
+  .bottom p {
+    font-size: 17px;
+  }
+
+  .index {
+    max-width: 90px;
+    line-height: 1.6;
+  }
+
+  .verticalNote {
+    display: none;
+  }
+}

@@ -1,0 +1,726 @@
+.heroProduct {
+  position: relative;
+  min-height: min(1080px, 100svh);
+  padding: 26px var(--gutter, 32px) 65px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e9e3d9;
+  color: #211b20;
+}
+
+/* Soft paper grain over the whole hero */
+.heroProduct::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   TOP INFORMATION STRIP
+========================================= */
+
+.heroProductIndex {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(33 27 32 / 22%);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+/* =========================================
+   MAIN PRODUCT COMPOSITION
+========================================= */
+
+.productComposition {
+  position: relative;
+  width: 100%;
+  height: 690px;
+  max-width: 1440px;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+/* Background glow */
+
+.compositionGlow {
+  position: absolute;
+  width: 55%;
+  height: 65%;
+  top: 14%;
+  left: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgb(222 190 190 / 42%) 0%,
+    rgb(222 190 190 / 15%) 45%,
+    transparent 75%
+  );
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+/* =========================================
+   STYLE THEORY DECORATIONS
+========================================= */
+
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- Proportion grid (thirds + golden section) ---------- */
+
+.proportionGrid {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.gridLineV,
+.gridLineH {
+  position: absolute;
+  background: rgb(33 27 32 / 9%);
+}
+
+.gridLineV {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: top;
+}
+
+.gridLineH {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform-origin: left;
+}
+
+/* Small "+" at each thirds intersection */
+.gridPoint {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5px 0 0 -5px;
+  background:
+    linear-gradient(rgb(33 27 32 / 45%), rgb(33 27 32 / 45%)) center / 100% 1px no-repeat,
+    linear-gradient(rgb(33 27 32 / 45%), rgb(33 27 32 / 45%)) center / 1px 100% no-repeat;
+}
+
+/* Golden section (61.8%) */
+.goldenLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 61.8%;
+  border-left: 1px dashed rgb(184 151 90 / 60%);
+}
+
+.goldenLine em {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  color: #a98b52;
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+/* ---------- Tailor's tape measure ---------- */
+
+.ruler {
+  position: absolute;
+  left: 0;
+  top: 4%;
+  bottom: 4%;
+  width: 14px;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(33 27 32 / 38%) 0 1px,
+      transparent 1px 10px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgb(33 27 32 / 55%) 0 1px,
+      transparent 1px 50px
+    );
+  background-size: 6px 100%, 13px 100%;
+  background-repeat: no-repeat;
+  background-position: left top, left top;
+  border-left: 1px solid rgb(33 27 32 / 30%);
+}
+
+.rulerMarker {
+  position: absolute;
+  left: -3px;
+  width: 18px;
+  height: 1px;
+  background: #b8975a;
+}
+
+.rulerMarker::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b8975a;
+}
+
+/* ---------- Crop marks ---------- */
+
+.cropMark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 0 solid rgb(33 27 32 / 38%);
+}
+
+.cropTL {
+  top: 4px;
+  left: 22px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.cropTR {
+  top: 4px;
+  right: 4px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.cropBL {
+  bottom: 4px;
+  left: 22px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.cropBR {
+  bottom: 4px;
+  right: 4px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* ---------- Lookbook spec list ---------- */
+
+.specs {
+  position: absolute;
+  z-index: 5;
+  left: 3%;
+  top: 46%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #211b20;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.specs li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 1px solid rgb(33 27 32 / 22%);
+}
+
+.specs li span {
+  color: #a39791;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+}
+
+/* ---------- 60 / 30 / 10 colour harmony ---------- */
+
+.palette {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 14px;
+  width: 280px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.paletteTitle {
+  color: #766b6c;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.paletteBar {
+  display: flex;
+  height: 8px;
+  border: 1px solid rgb(33 27 32 / 25%);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.paletteBar i {
+  display: block;
+  flex-basis: 0;
+}
+
+.paletteList {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #211b20;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.paletteList li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.paletteList b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgb(33 27 32 / 28%);
+}
+
+.paletteList span {
+  color: #a39791;
+}
+
+/* =========================================
+   PRODUCT PHOTOGRAPHS
+========================================= */
+
+.productPhoto {
+  position: absolute;
+  will-change: transform, opacity;
+  mix-blend-mode: multiply;
+}
+
+.orbitMotion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.photoImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.photoImage img {
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 18px 22px rgb(68 45 50 / 9%));
+}
+
+/* Small editorial labels */
+
+.photoIndex {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 14px;
+  color: #766b6c;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+}
+
+/* =========================================
+   MAIN FRONT PHOTOGRAPH
+========================================= */
+
+.productPhotoFront {
+  z-index: 3;
+  width: min(63%, 760px);
+  height: 510px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  top: 50%;
+  margin-top: -255px;
+  transform-origin: center;
+}
+
+/* =========================================
+   TOP PHOTOGRAPH
+========================================= */
+
+.productPhotoTop {
+  z-index: 4;
+  width: 31%;
+  height: 230px;
+  left: 2%;
+  top: 10%;
+}
+
+/* =========================================
+   BACK PHOTOGRAPH
+========================================= */
+
+.productPhotoBack {
+  z-index: 2;
+  width: 32%;
+  height: 245px;
+  right: 1%;
+  bottom: 8%;
+}
+
+/* =========================================
+   EDITORIAL CAPTIONS
+========================================= */
+
+.compositionCaption {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #766b6c;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+.compositionCaption span {
+  color: #a39791;
+}
+
+.captionLeft {
+  left: 3%;
+  bottom: 13%;
+}
+
+.captionRight {
+  right: 3%;
+  top: 13%;
+  text-align: right;
+}
+
+/* =========================================
+   HERO HEADING AND DESCRIPTION
+========================================= */
+
+.heroProductCopy {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  max-width: 1200px;
+  margin: -5px auto 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #766b6c;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.heroProductCopy h1 {
+  margin: 20px 0 0;
+  font-size: clamp(70px, 9vw, 125px);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.085em;
+}
+
+.heroProductCopy h1 em {
+  color: #82736f;
+  font-weight: 400;
+}
+
+.heroProductDescription {
+  max-width: 270px;
+  padding-bottom: 7px;
+}
+
+.heroProductDescription p {
+  margin: 0 0 24px;
+  color: #746c64;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.heroProductLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #211b20;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid rgb(33 27 32 / 35%);
+  padding-bottom: 9px;
+  transition: gap 250ms ease, border-color 250ms ease;
+}
+
+.heroProductLink:hover {
+  gap: 20px;
+  border-color: #211b20;
+}
+
+.heroProductLink span {
+  font-size: 15px;
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.heroProductScroll {
+  position: absolute;
+  right: var(--gutter, 32px);
+  bottom: 28px;
+  color: #766b6c;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  .productComposition {
+    height: 610px;
+  }
+
+  .productPhotoFront {
+    width: 68%;
+    height: 440px;
+    margin-top: -220px;
+  }
+
+  .productPhotoTop {
+    width: 33%;
+    height: 195px;
+  }
+
+  .productPhotoBack {
+    width: 34%;
+    height: 205px;
+  }
+
+  .heroProductCopy h1 {
+    font-size: clamp(70px, 10vw, 100px);
+  }
+
+  /* Not enough side room for the spec list */
+  .specs {
+    display: none;
+  }
+
+  /* Palette moves to the bottom-left corner */
+  .palette {
+    left: 3%;
+    bottom: 12px;
+    width: 230px;
+    transform: none;
+  }
+
+  .captionLeft {
+    bottom: 18%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .heroProduct {
+    min-height: auto;
+    padding: 20px var(--gutter, 20px) 55px;
+  }
+
+  .heroProductIndex {
+    font-size: 10px;
+  }
+
+  .productComposition {
+    height: 610px;
+    margin-top: 20px;
+    perspective: 900px;
+  }
+
+  /* Main front image */
+
+  .productPhotoFront {
+    z-index: 3;
+    width: 86%;
+    height: 310px;
+    top: 37%;
+    margin-top: -155px;
+  }
+
+  /* Top view gets its own upper space */
+
+  .productPhotoTop {
+    z-index: 4;
+    width: 40%;
+    height: 125px;
+    left: 0;
+    top: 1%;
+  }
+
+  /* Back view gets its own lower space */
+
+  .productPhotoBack {
+    z-index: 2;
+    width: 41%;
+    height: 135px;
+    right: 0;
+    bottom: 1%;
+  }
+
+  .photoIndex {
+    top: 5px;
+    left: 5px;
+    font-size: 10px;
+  }
+
+  .compositionCaption {
+    font-size: 10px;
+  }
+
+  .captionLeft {
+    left: 0;
+    bottom: 23%;
+  }
+
+  .captionRight {
+    right: 0;
+    top: 1%;
+  }
+
+  /* Keep mobile clean: only the proportion grid and a compact palette */
+  .specs,
+  .ruler,
+  .cropMark,
+  .goldenLine em {
+    display: none;
+  }
+
+  .palette {
+    left: 0;
+    bottom: 1%;
+    width: 52%;
+    transform: none;
+  }
+
+  .paletteTitle {
+    font-size: 9px;
+    white-space: normal;
+    line-height: 1.5;
+  }
+
+  .paletteList {
+    display: none;
+  }
+
+  .heroProductCopy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 10px;
+  }
+
+  .heroProductCopy h1 {
+    font-size: clamp(65px, 14vw, 94px);
+  }
+
+  .heroProductDescription {
+    max-width: 310px;
+  }
+
+  .heroProductDescription p {
+    font-size: 12px;
+  }
+
+  .heroProductScroll {
+    position: static;
+    display: block;
+    margin-top: 38px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .productComposition {
+    height: 550px;
+  }
+
+  .productPhotoFront {
+    height: 270px;
+    margin-top: -135px;
+  }
+
+  .productPhotoTop {
+    height: 105px;
+  }
+
+  .productPhotoBack {
+    height: 115px;
+  }
+
+  .heroProductCopy h1 {
+    font-size: 64px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .photoImage,
+  .orbitMotion,
+  .productPhoto,
+  .proportionGrid,
+  .rulerMarker {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .heroProductLink {
+    transition: none;
+  }
+}
